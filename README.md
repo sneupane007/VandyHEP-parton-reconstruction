@@ -4,7 +4,11 @@ Reconstructing parton-level jet constituents from hadron-level constituents, usi
 
 Data comes from Pythia 8. See `parton_recon/data/generate/`.
 
-<<<<<<< Updated upstream
+**Oct 2026 updates (branch `rke/photon-veto-factorized`):** reproduction of the EMD/PCA plots on ACCRE,
+the photon-veto fix in the generator, the factorized and attention models, full-sample training, and a
+Sherpa hadronization cross-test. What changed, why, and step-by-step instructions are in
+[`repro/README.md`](repro/README.md).
+
 ## Status
 
 **Skeleton and a few scripts.** Directories exist with a stated purpose; few code, basic environment, few data for experimentation.
@@ -26,8 +30,6 @@ not built on, for these reasons:
   filenames.
 
 
-=======
->>>>>>> Stashed changes
 ## Layout
 
 | Path | Purpose |
@@ -43,8 +45,6 @@ not built on, for these reasons:
 Note: `data/` at the top level holds generated datasets and is gitignored. `parton_recon/data/` is
 the Python module that reads and writes them. Different things, similar names.
 
-<<<<<<< Updated upstream
-=======
 ## Setup
 
 Verified on macOS (Apple Silicon, MPS). Linux and ACCRE sections are written but not yet run on the hardware
@@ -126,7 +126,3 @@ deterministic).
 Needs your own Pythia 8.317 build.
 arm64 only, `generate_data.sh` hard-codes a local path to `pythia8-config`, generate with parton-recon/data/generate/generate_data.sh
 Note: Make sure pythia is downloaded and generate_data.sh has the right address to the directory.
-
-
-
->>>>>>> Stashed changes

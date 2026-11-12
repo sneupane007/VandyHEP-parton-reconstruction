@@ -23,7 +23,7 @@ import wasserstein
 # `dlopen` on macOS even with Homebrew's libomp installed (symbol not found:
 # '___kmpc_barrier'). Switching to the non-OpenMP backend is a one-line workaround, done
 # once here so callers don't need to know about it. See notebooks/03_emd_metric.md.
-
+# macOS only: the Linux wheels ship just the OpenMP build, so there is nothing to switch to.
 if sys.platform == "darwin":
     wasserstein.without_openmp()
 
