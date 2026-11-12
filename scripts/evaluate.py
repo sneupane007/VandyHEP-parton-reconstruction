@@ -12,8 +12,6 @@ bad >= 5.5; see notebooks/03_emd_metric.md) and saves a histogram next to the ch
 Known caveats, not fixed here (see notebooks/03_emd_metric.md and 04_bug_audit.md):
 - All 24 predicted slots are used uncritically; there is no slot-selection rule yet, so
   numbers are not directly comparable to a model with an "exists" head.
-- The underlying data still has the photon-contamination and hadron/parton jet-mismatch
-  issues from brief 04 — a perfect model still pays for those.
 """
 
 import argparse

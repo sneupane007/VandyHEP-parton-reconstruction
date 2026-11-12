@@ -112,7 +112,8 @@ Paths inside the script are built from `__file__`, so it can be run from anywher
 mini-batches (default `--batch-size 32`) so it scales past whatever fits in one GPU batch; run
 `--help` for the full list of flags (data paths, `--max-events` for a quick local subset, epochs,
 batch size, lr, val split, seed). Output goes to `checkpoints/gnn_chamfer_<timestamp>/`
-(gitignored): `train_log.csv`, `checkpoint_best.pt`, `checkpoint_final.pt`, `config.json`.
+(gitignored): `train_log.csv`, `loss_curves.png` (redrawn every `--log-every` epochs),
+`checkpoint_best.pt`, `checkpoint_final.pt`, `config.json`.
 
 Epoch-1 loss on the current 65-event dataset, seed 0, is `train ~5.50 val ~5.19` — no longer
 bit-exact across runs, since training now shuffles batches every epoch (`--batch-size >= 52`
