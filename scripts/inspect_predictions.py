@@ -29,7 +29,8 @@ GENERATED = REPO_ROOT / "parton_recon" / "data" / "generate"
 
 def parse_args():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("checkpoint", type=Path)
+    p.add_argument("checkpoint", type=Path, nargs="?",
+                   default=REPO_ROOT / "checkpoints" / "gnn_mse_20261026_234927" / "checkpoint_best.pt")
     p.add_argument("--hadron-json", type=Path, default=GENERATED / "model1_hadron_level_graphs_.json")
     p.add_argument("--parton-json", type=Path, default=GENERATED / "model1_parton_level_graphs_.json")
     p.add_argument("--val-fraction", type=float, default=0.2)

@@ -77,7 +77,7 @@ void getHadronLevelEvent( Event& event, Event& hadronLevelEvent) {
 //==========================================================================
 int main() {
   // Number of events, generated and listed ones.
-  int nEvent    = 1000;
+  int nEvent    = 100000;
   // Initialize graph objects.
 //   json parton_graphs_json = json::array();
 //   json hadron_graphs_json = json::array();
@@ -99,7 +99,7 @@ int main() {
   hadronLevelEvent.init("Hadron Level event record", &pythia.particleData);
   //  Parameters for the jet finders. Need select = 1 to catch partons.
   int power = -1;       // -1 = anti-kT; 0 = C/A; 1 = kT.
-  double radius = 0.8;       // Jet radius.
+  double radius = 0.4;       // Jet radius.
   double pTjetMin = 800.0; // Min jet pT.
   double pTjetMax = 820.0; // Max jet pT.
   double etaMax = 2.5;  // Pseudorapidity range of detector.
