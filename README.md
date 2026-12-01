@@ -4,6 +4,32 @@ Reconstructing parton-level jet constituents from hadron-level constituents, usi
 
 Data comes from Pythia 8. See `parton_recon/data/generate/`.
 
+**Oct 2026 updates (branch `rke/photon-veto-factorized`):** reproduction of the EMD/PCA plots on ACCRE,
+the photon-veto fix in the generator, the factorized and attention models, full-sample training, and a
+Sherpa hadronization cross-test. What changed, why, and step-by-step instructions are in
+[`repro/README.md`](repro/README.md).
+
+## Status
+
+**Skeleton and a few scripts.** Directories exist with a stated purpose; few code, basic environment, few data for experimentation.
+
+## Background
+
+This replaces an earlier effort archived in `../Summary/`. That work is kept for reference but is
+not built on, for these reasons:
+
+- No training script exists for any of its seven checkpoints, so none of its results are
+  reproducible. The only recoverable detail is that `StandardScaler` was fit on the first 8,000 rows
+  with `shuffle=False`.
+- The model architecture was defined inline in two separate notebooks and drifted between them
+  (`fc5` outputs 61 in one, 60 in the other).
+- Data was headerless CSV in two mutually incompatible column conventions with no schema. This
+  caused a silent bug: `jetmass.ipynb` reads column 0 as a particle count when under that file's
+  convention it is the leading pT, inflating reconstructed jet mass to 142 GeV against 63 GeV true.
+- A second bug in `rotations.ipynb` writes the random-rotation scalers into the `*_hep_halfpi.pkl`
+  filenames.
+
+
 ## Layout
 
 | Path | Purpose |
@@ -86,7 +112,8 @@ Paths inside the script are built from `__file__`, so it can be run from anywher
 mini-batches (default `--batch-size 32`) so it scales past whatever fits in one GPU batch; run
 `--help` for the full list of flags (data paths, `--max-events` for a quick local subset, epochs,
 batch size, lr, val split, seed). Output goes to `checkpoints/gnn_chamfer_<timestamp>/`
-(gitignored): `train_log.csv`, `checkpoint_best.pt`, `checkpoint_final.pt`, `config.json`.
+(gitignored): `train_log.csv`, `loss_curves.png` (redrawn every `--log-every` epochs),
+`checkpoint_best.pt`, `checkpoint_final.pt`, `config.json`.
 
 Epoch-1 loss on the current 65-event dataset, seed 0, is `train ~5.50 val ~5.19` — no longer
 bit-exact across runs, since training now shuffles batches every epoch (`--batch-size >= 52`
@@ -99,6 +126,3 @@ deterministic).
 Needs your own Pythia 8.317 build.
 arm64 only, `generate_data.sh` hard-codes a local path to `pythia8-config`, generate with parton-recon/data/generate/generate_data.sh
 Note: Make sure pythia is downloaded and generate_data.sh has the right address to the directory.
-
-
-

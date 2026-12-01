@@ -28,8 +28,13 @@ myenv/
 # Editors / OS
 .DS_Store
 .vscode/
-<<<<<<< Updated upstream
 .idea/
 pythia8316/*
-=======
->>>>>>> Stashed changes
+
+# SLURM job logs
+slurm/logs/
+
+# Sherpa: built binary, integration cache, scratch test runs
+sherpa/sherpa_jets
+sherpa/integration/
+sherpa/test_*/

@@ -12,8 +12,6 @@ bad >= 5.5; see notebooks/03_emd_metric.md) and saves a histogram next to the ch
 Known caveats, not fixed here (see notebooks/03_emd_metric.md and 04_bug_audit.md):
 - All 24 predicted slots are used uncritically; there is no slot-selection rule yet, so
   numbers are not directly comparable to a model with an "exists" head.
-- The underlying data still has the photon-contamination and hadron/parton jet-mismatch
-  issues from brief 04 — a perfect model still pays for those.
 """
 
 import argparse
@@ -30,7 +28,7 @@ from torch_geometric.loader import DataLoader
 
 from parton_recon.data import JetPairDataset, LogPt
 from parton_recon.metrics.emd import dataset_emd
-from parton_recon.models import JetGNN
+from parton_recon.models import build_model, predict_batched
 
 GENERATED = REPO_ROOT / "parton_recon" / "data" / "generate"
 
@@ -95,7 +93,7 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available()
                           else "mps" if torch.backends.mps.is_available() else "cpu")
     ckpt = torch.load(args.checkpoint, map_location=device, weights_only=False)
-    model = JetGNN(**ckpt["arch_config"]).to(device)
+    model = build_model(ckpt["arch_config"]).to(device)
     model.load_state_dict(ckpt["model_state_dict"])
     model.eval()
     print(f"loaded {args.checkpoint} (epoch {ckpt['epoch']}, val chamfer {ckpt['val_loss']:.4f})")
@@ -106,7 +104,7 @@ def main():
     batch = next(iter(val_loader)).to(device)
 
     with torch.no_grad():
-        pred = model(batch)
+        pred = predict_batched(model, batch)
 
 
     # import math
